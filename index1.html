@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para mi Kiarita ❤️</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background: #ffebf0;
+            font-family: 'Arial', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; overflow: hidden; text-align: center;
+        }
+
+        .pantalla {
+            background: white; padding: 35px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid #ff8fa3; width: 320px; z-index: 10;
+        }
+
+        #pantalla-poema, #pantalla-pregunta, #pantalla-final { display: none; }
+
+        .btn {
+            padding: 15px 25px; font-size: 1.1rem; border-radius: 30px;
+            border: none; cursor: pointer; font-weight: bold;
+            transition: 0.1s; margin: 10px;
+        }
+
+        #btn-siguiente { background: #ff8fa3; color: white; margin-top: 20px; }
+        #btn-si { background: #ff4d6d; color: white; }
+        
+        #btn-no { 
+            background: #bbb; color: white; 
+            position: fixed; 
+            z-index: 999;
+            white-space: nowrap;
+        }
+
+        #contador { margin-top: 20px; font-size: 1.2rem; color: #ff4d6d; font-weight: bold; }
+        .texto-poema { font-style: italic; color: #555; line-height: 1.6; font-size: 1.1rem; }
+
+        .corazon {
+            position: fixed; top: -20px; color: #ff8fa3; font-size: 20px;
+            animation: caer 3s linear forwards; z-index: -1;
+        }
+        @keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <audio id="musica-amor" loop>
+        <source src="musica.mp3.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="pantalla-sobre" class="pantalla" onclick="abrirSobre()">
+        <h2 style="color: #ff4d6d;">Para: Kiara</h2>
+        <div style="font-size: 65px; margin: 20px; cursor: pointer;">✉️</div>
+        <p>Toca el sobre para abrirlo...</p>
+    </div>
+
+    <div id="pantalla-poema" class="pantalla">
+        <h2 style="color: #ff4d6d;">Kiarita... ❤️</h2>
+        <p class="texto-poema">
+            "Te amo, y no es una palabra que diga por decir.<br>
+            Quiero estar contigo en lo simple,<br>
+            en lo real, en lo de todos los días.<br>
+            Si me dan a elegir, siempre te elijo a ti.<br>
+            Contigo quiero quedarme, no por costumbre…<br>
+            sino porque eres mi lugar favorito."
+        </p>
+        <button class="btn" id="btn-siguiente" onclick="irAPregunta()">Siguiente ❤️</button>
+    </div>
+
+    <div id="pantalla-pregunta" class="pantalla">
+        <h2 style="color: #ff4d6d;">Entonces...</h2>
+        <p style="font-size: 1.4rem;">¿Quieres ser mi San Valentín?</p>
+        <div style="height: 100px; display: flex; justify-content: center; align-items: center;">
+            <button class="btn" id="btn-si" onclick="aceptar()">¡SÍ! 😍</button>
+            <button class="btn" id="btn-no" onmouseover="escapar()" onclick="escapar()">No 😢</button>
+        </div>
+    </div>
+
+    <div id="pantalla-final" class="pantalla">
+        <h2 style="color: #ff4d6d;">¡Saberlo era obvio! ❤️</h2>
+        <p id="msj-final" style="font-weight: bold; font-size: 1.3rem;"></p>
+        <div id="contador"></div>
+    </div>
+
+    <script>
+        setInterval(() => {
+            const c = document.createElement('div');
+            c.innerHTML = '❤️'; c.className = 'corazon';
+            c.style.left = Math.random() * 100 + 'vw';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 3000);
+        }, 400);
+
+        function abrirSobre() {
+            const musica = document.getElementById('musica-amor');
+            // Intentar reproducir con volumen al máximo
+            musica.volume = 1.0;
+            musica.play().catch(e => console.error("Error de audio:", e));
+            
+            document.getElementById('pantalla-sobre').style.display = 'none';
+            document.getElementById('pantalla-poema').style.display = 'block';
+        }
+
+        function irAPregunta() {
+            document.getElementById('pantalla-poema').style.display = 'none';
+            document.getElementById('pantalla-pregunta').style.display = 'block';
+            const btnSi = document.getElementById('btn-si');
+            const btnNo = document.getElementById('btn-no');
+            const rect = btnSi.getBoundingClientRect();
+            btnNo.style.left = (rect.right + 20) + "px";
+            btnNo.style.top = rect.top + "px";
+        }
+
+        function escapar() {
+            const btn = document.getElementById('btn-no');
+            const x = Math.max(10, Math.random() * (window.innerWidth - btn.offsetWidth - 20));
+            const y = Math.max(10, Math.random() * (window.innerHeight - btn.offsetHeight - 20));
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        function aceptar() {
+            document.getElementById('btn-no').style.display = 'none';
+            document.getElementById('pantalla-pregunta').style.display = 'none';
+            document.getElementById('pantalla-final').style.display = 'block';
+            document.getElementById('msj-final').innerText = "gracias por aceptar amor ❤️";
+            const meta = new Date('February 14, 2026 00:00:00').getTime();
+            setInterval(() => {
+                const ahora = new Date().getTime();
+                const d = meta - ahora;
+                const dias = Math.floor(d / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+                const segs = Math.floor((d % (1000 * 60)) / 1000);
+                document.getElementById('contador').innerHTML = `Faltan: ${dias}d ${horas}h ${mins}m ${segs}s`;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
